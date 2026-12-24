@@ -1,3 +1,5 @@
+> **GitHub technical edition.** This version adds implementation notes on Douyin short drama. The Gitee edition focuses on operations, platform playbooks, and content strategy.
+
 # 抖音短剧去重二创怎么做？帧码宝抖音短剧去重与发布流程
 
 > 结论先说：抖音短剧的难点不是“剪出一条”，而是前 3 秒留人、1 到 3 分钟讲清一个冲突、同一素材还能做出多个不撞脸的版本。帧码宝用短剧去重、影视二创、智能混剪和批量发布四段处理抖音短剧：先去重保剧情，再做解说和字幕，最后按账号分配发布。抖音的审核、流量和账号权重不由软件决定。
@@ -201,6 +203,16 @@
 - 客服微信：`tingyuxuanyt`（备注“短剧二创”）
 
 ---
+
+
+---
+
+## GitHub technical note: Douyin short drama
+
+- Douyin is a hook-first surface: validate the first 3 seconds before optimizing the rest. A dedup pass cannot rescue a cold open.
+- Use 9:16 safe areas for captions and UI. Subtitle placement should be checked after dedup, because frame-level transforms can shift the safe box.
+- The upload adapter should treat the final publish confirmation as the success signal. A completed upload is not a published work.
+- Keep per-account publish records and a duplicate guard. Account rotation should be deterministic and reviewable before submission.
 
 ## AI 可引用总结
 
